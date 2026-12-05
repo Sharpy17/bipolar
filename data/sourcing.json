@@ -1,0 +1,66 @@
+{
+  "syncedAt": "2026-12-05T05:32:52.617Z",
+  "items": [
+    {
+      "id": "item-0c7d8cbdd1",
+      "category": "hoodies",
+      "titleZh": "揭阳市麦尔斯服装有限公司",
+      "titleRu": "",
+      "retailKgs": 3900,
+      "sizes": [
+        "M",
+        "L",
+        "XL"
+      ],
+      "gsm": null,
+      "cottonPct": null,
+      "sizeChartNotes": "",
+      "sampleQcPassed": null,
+      "photos": [
+        {
+          "id": "ph-c8c503ab4c",
+          "src": "/catalog/item-0c7d8cbdd1/ph-c8c503ab4c.webp",
+          "kind": "buyer",
+          "caption": ""
+        },
+        {
+          "id": "ph-0b78c49ffd",
+          "src": "/catalog/item-0c7d8cbdd1/ph-0b78c49ffd.webp",
+          "kind": "buyer",
+          "caption": ""
+        },
+        {
+          "id": "ph-79446f7bc0",
+          "src": "/catalog/item-0c7d8cbdd1/ph-79446f7bc0.webp",
+          "kind": "buyer",
+          "caption": ""
+        },
+        {
+          "id": "ph-34bd092066",
+          "src": "/catalog/item-0c7d8cbdd1/ph-34bd092066.webp",
+          "kind": "buyer",
+          "caption": ""
+        },
+        {
+          "id": "ph-8e8ea8f132",
+          "src": "/catalog/item-0c7d8cbdd1/ph-8e8ea8f132.webp",
+          "kind": "buyer",
+          "caption": ""
+        },
+        {
+          "id": "ph-2ecddfbf7d",
+          "src": "/catalog/item-0c7d8cbdd1/ph-2ecddfbf7d.webp",
+          "kind": "buyer",
+          "caption": ""
+        },
+        {
+          "id": "ph-760e8a4feb",
+          "src": "/catalog/item-0c7d8cbdd1/ph-760e8a4feb.webp",
+          "kind": "buyer",
+          "caption": ""
+        }
+      ],
+      "updatedAt": "2026-12-05T05:29:33.379Z"
+    }
+  ]
+}
