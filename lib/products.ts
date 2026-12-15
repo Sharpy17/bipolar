@@ -1,7 +1,7 @@
 import sourcing from "@/data/sourcing.json";
 import { MERCH, type Merch } from "@/data/merch";
 
-// Products come from koloko-sourcing (accepted items, synced by `npm run sync`)
+// Products come from the admin Sourcing workbench (accepted items, published by `npm run sync`)
 // plus the storefront copy in data/merch.ts. Each colourway is its own product,
 // so the cart, URLs and stock work per colour.
 

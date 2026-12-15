@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "sync": "node scripts/sync-sourcing.mjs"
+    "sync": "node scripts/sync-sourcing.mjs",
+    "bot": "node bot/sourcing-bot.mjs"
   },
   "dependencies": {
     "next": "^16.5.0",

@@ -11,6 +11,12 @@ A repeatable process, backed by simple tooling in the admin panel, to:
 3. **quality-check** them at the supplier and again on arrival in KG,
 4. **learn** which suppliers are reliable over time.
 
+## Where the tooling lives
+
+In the store's admin panel at `/admin/sourcing` (it was a separate `koloko-sourcing` app until
+2026-12-05). The Telegram bot is `npm run bot`, the browser extension is in `extension/`. See the
+[README](../README.md#admin-panel).
+
 ## Where to source
 
 | Source | Use for | Notes |

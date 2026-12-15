@@ -1,44 +1,37 @@
-// Pulls accepted items from koloko-sourcing into the store.
+// Publishes accepted items from the admin Sourcing workbench to the storefront.
 //
-//   npm run sync
+//   npm run sync          (or the "Publish to store" button in /admin/sourcing)
 //
-// Reads the sourcing app's API (SOURCING_URL, default http://localhost:3001),
-// or its data/db.json if the app is not running (SOURCING_DB, default
-// ../koloko-sourcing/data/db.json). Keeps only status "accepted" and skips
-// demo seed items. Photos are downloaded into public/catalog/<item id>/ and the
+// Reads data/admin/sourcing-db.json (override with SOURCING_DB). Keeps only
+// status "accepted" and skips demo seed items. Photos are downloaded (or copied
+// from data/admin/uploads) into public/catalog/<item id>/ and the
 // storefront-safe fields are written to data/sourcing.json. Purchase price,
-// supplier and source links stay in the sourcing app and are never copied here.
+// supplier and source links stay in the admin data and are never copied here.
 
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
-import { dirname, join, resolve } from "node:path";
+import { basename, dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const URL_BASE = process.env.SOURCING_URL ?? "http://localhost:3001";
-const DB_PATH = resolve(root, process.env.SOURCING_DB ?? "../koloko-sourcing/data/db.json");
-const KEY = process.env.SOURCING_API_KEY;
+const DB_PATH = resolve(root, process.env.SOURCING_DB ?? "data/admin/sourcing-db.json");
+const UPLOAD_DIR = join(root, "data/admin/uploads");
+const UPLOAD_PREFIX = "/api/admin/sourcing/uploads/";
 
-async function loadItems() {
-  try {
-    const res = await fetch(`${URL_BASE}/api/items`, {
-      headers: KEY ? { "x-api-key": KEY } : {},
-      signal: AbortSignal.timeout(5000),
-    });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const body = await res.json();
-    console.log(`Read items from ${URL_BASE}/api/items`);
-    return Array.isArray(body) ? body : body.items;
-  } catch (e) {
-    if (!existsSync(DB_PATH)) throw new Error(`Sourcing app unreachable (${e.message}) and no ${DB_PATH}`);
-    console.log(`Sourcing app unreachable (${e.message}); reading ${DB_PATH}`);
-    return JSON.parse(readFileSync(DB_PATH, "utf8")).items;
-  }
+function loadItems() {
+  if (!existsSync(DB_PATH)) throw new Error(`No sourcing data at ${DB_PATH}`);
+  console.log(`Reading ${DB_PATH}`);
+  return JSON.parse(readFileSync(DB_PATH, "utf8")).items;
 }
 
-function absolute(url) {
-  if (/^https?:\/\//.test(url)) return url;
-  return new URL(url, URL_BASE).toString(); // e.g. /uploads/x.jpg in the sourcing app
+async function fetchBytes(url) {
+  if (url.startsWith(UPLOAD_PREFIX)) {
+    const file = join(UPLOAD_DIR, basename(url));
+    return { buf: readFileSync(file), type: null };
+  }
+  const res = await fetch(url, { signal: AbortSignal.timeout(20000) });
+  if (!res.ok) throw new Error(`HTTP ${res.status} for ${url}`);
+  return { buf: Buffer.from(await res.arrayBuffer()), type: res.headers.get("content-type") };
 }
 
 function extOf(url, type) {
@@ -48,15 +41,13 @@ function extOf(url, type) {
 }
 
 async function download(url, dir, id) {
-  const res = await fetch(absolute(url), { signal: AbortSignal.timeout(20000) });
-  if (!res.ok) throw new Error(`HTTP ${res.status} for ${url}`);
-  const buf = Buffer.from(await res.arrayBuffer());
-  const file = `${id}.${extOf(url, res.headers.get("content-type"))}`;
+  const { buf, type } = await fetchBytes(url);
+  const file = `${id}.${extOf(url, type)}`;
   writeFileSync(join(dir, file), buf);
   return { file, hash: createHash("sha1").update(buf).digest("hex"), bytes: buf.length };
 }
 
-const items = (await loadItems()).filter((i) => i.status === "accepted" && !i.isDemo);
+const items = loadItems().filter((i) => i.status === "accepted" && !i.isDemo);
 console.log(`${items.length} accepted item(s)`);
 
 const outDir = join(root, "public/catalog");

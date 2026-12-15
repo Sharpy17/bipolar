@@ -11,3 +11,9 @@ build/
 next-env.d.ts
 *.tsbuildinfo
 shots/
+
+# admin data: purchase prices, suppliers, uploaded photos
+data/admin/*
+!data/admin/uploads/
+data/admin/uploads/*
+!data/admin/uploads/.gitkeep

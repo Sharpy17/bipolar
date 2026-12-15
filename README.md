@@ -49,15 +49,42 @@ screen with its own deep colour, the garment stands in a white arch with a giant
 and round close-ups of its details float around. Earlier directions (Люкс, Креатив, Пилюля) are
 kept in [`archive/`](archive/README.md), outside the build.
 
-## Products come from koloko-sourcing
+## Admin panel
 
-The shop sells what is **accepted** in the sourcing app ([koloko-sourcing](../koloko-sourcing)).
+`/admin`, behind a password (`ADMIN_PASSWORD` in `.env`; copy [`.env.example`](.env.example)).
+
+- **Sourcing** (`/admin/sourcing`): the sourcing workbench that used to be the separate
+  koloko-sourcing app. Lookbook grid (pending / accepted / rejected), side-by-side compare, CN→EN
+  translation, China → KG landed-cost and margin, sample and arrival QC checklists, supplier
+  scorecards. Code: [`components/admin/sourcing/`](components/admin/sourcing), [`lib/sourcing/`](lib/sourcing),
+  API under [`app/api/admin/sourcing/`](app/api/admin/sourcing).
+- **Finance** (`/admin/finance`): the financial model ([docs/03](docs/03-financial-model.md)).
+
+Sourcing data (purchase prices, suppliers) lives in `data/admin/sourcing-db.json` and uploaded photos in
+`data/admin/uploads/`. Both are gitignored and never served publicly.
+
+### Clipping from phone and browser
 
 ```bash
-npm run sync   # with koloko-sourcing running on :3001, or it reads ../koloko-sourcing/data/db.json
+npm run dev    # the store + admin on :3000
+npm run bot    # Telegram bot + extension inbox on :3002
 ```
 
-- [`scripts/sync-sourcing.mjs`](scripts/sync-sourcing.mjs) takes accepted, non-demo items, downloads
+- [`bot/sourcing-bot.mjs`](bot/sourcing-bot.mjs): send it a 1688 / Taobao link with notes, screenshots,
+  `/calc 98 0.85 4200`, `/attach`, `/rate 5`, `/recent`. Needs `TELEGRAM_BOT_TOKEN` and `SOURCING_API_KEY`
+  in `.env` (the key is how the bot gets into the admin API).
+- [`extension/`](extension): Chrome / Brave, `chrome://extensions` → Developer mode → Load unpacked →
+  this folder. One click sends the current tab to the bot.
+
+### From sourcing to the shop
+
+The shop sells what is **accepted** in Sourcing. Press **Publish to store** in `/admin/sourcing`, or:
+
+```bash
+npm run sync
+```
+
+- [`scripts/sync-sourcing.mjs`](scripts/sync-sourcing.mjs) takes accepted, non-demo items, saves
   their photos to `public/catalog/<item id>/` and writes [`data/sourcing.json`](data/sourcing.json).
   Purchase price, supplier and source links are not copied into the store.
 - [`data/merch.ts`](data/merch.ts) holds the selling copy per item: Russian name, text, fit, and one
@@ -70,5 +97,5 @@ npm run sync   # with koloko-sourcing running on :3001, or it reads ../koloko-so
 
 - [x] Git set up, requirements written down
 - [~] Part 1: Online store: storefront done (home, catalog, product, cart/checkout); backend + admin next
-- [ ] Part 2: Sourcing & QC workflow
+- [x] Part 2: Sourcing & QC workflow: in the admin panel at `/admin/sourcing`
 - [ ] Part 3: Financial model
