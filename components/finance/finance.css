@@ -1,0 +1,446 @@
+/* Scoped styles for /admin/finance. Always nested under .adm .fin so it never
+   touches the storefront or Claude's sourcing workbench styles. */
+
+.adm .fin {
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100vh - 48px);
+}
+
+.adm .fin .fin-subbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.adm .fin .fin-hero-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.adm .fin .kpi-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  transition: border-color 140ms ease;
+}
+
+.adm .fin .kpi-card:hover {
+  border-color: var(--line-2);
+}
+
+.adm .fin .kpi-card.accent-ok {
+  border-color: rgb(110 231 183 / 0.28);
+  background: linear-gradient(180deg, rgb(110 231 183 / 0.05), var(--surface) 60%);
+}
+
+.adm .fin .kpi-card.accent-warn {
+  border-color: rgb(252 211 77 / 0.28);
+  background: linear-gradient(180deg, rgb(252 211 77 / 0.045), var(--surface) 60%);
+}
+
+.adm .fin .kpi-card.accent-bad {
+  border-color: rgb(252 165 165 / 0.3);
+  background: linear-gradient(180deg, rgb(252 165 165 / 0.05), var(--surface) 60%);
+}
+
+.adm .fin .kpi-label {
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--fg-50);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.adm .fin .kpi-value {
+  font-family: var(--mono);
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.adm .fin .kpi-sub {
+  font-size: 11px;
+  color: var(--fg-50);
+  line-height: 1.35;
+}
+
+.adm .fin .val-ok {
+  color: var(--ok);
+}
+
+.adm .fin .val-warn {
+  color: var(--warn);
+}
+
+.adm .fin .val-bad {
+  color: var(--bad);
+}
+
+.adm .fin .val-info {
+  color: #93c5fd;
+}
+
+.adm .fin .fin-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.adm .fin .fin-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.adm .fin .fin-grid-12 {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+@media (max-width: 1020px) {
+  .adm .fin .fin-grid-2,
+  .adm .fin .fin-grid-3,
+  .adm .fin .fin-grid-12 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.adm .fin .panel-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+.adm .fin .panel-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.adm .fin .panel-title {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--fg);
+}
+
+.adm .fin .panel-desc {
+  font-size: 12px;
+  color: var(--fg-50);
+  margin-top: 2px;
+}
+
+.adm .fin .pill-switch {
+  display: inline-flex;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  overflow: hidden;
+  background: var(--bg);
+}
+
+.adm .fin .pill-switch button {
+  padding: 4px 10px;
+  font-size: 11px;
+  color: var(--fg-50);
+  border-right: 1px solid var(--line);
+  transition: all 120ms ease;
+}
+
+.adm .fin .pill-switch button:last-child {
+  border-right: 0;
+}
+
+.adm .fin .pill-switch button:hover {
+  color: var(--fg);
+}
+
+.adm .fin .pill-switch button.active {
+  background: var(--surface-2);
+  color: var(--fg);
+  font-weight: 600;
+}
+
+/* Charts */
+.adm .fin .chart-wrap {
+  position: relative;
+  width: 100%;
+  overflow-x: auto;
+}
+
+.adm .fin .chart-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  user-select: none;
+}
+
+.adm .fin .chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 18px;
+  font-size: 11px;
+  color: var(--fg-75);
+}
+
+.adm .fin .legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.adm .fin .legend-swatch {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.adm .fin .legend-line {
+  width: 14px;
+  height: 2px;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.adm .fin .chart-tooltip {
+  margin-top: 4px;
+  padding: 8px 12px;
+  background: var(--bg);
+  border: 1px solid var(--line-2);
+  border-radius: 4px;
+  font-size: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  min-height: 36px;
+}
+
+.adm .fin .chart-tooltip-label {
+  font-weight: 600;
+  color: var(--fg);
+}
+
+.adm .fin .chart-tooltip-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--fg-75);
+}
+
+/* Extra metrics compact strip */
+.adm .fin .mini-metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  gap: 10px;
+}
+
+.adm .fin .mini-metric {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 11px 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.adm .fin .mini-metric span {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--fg-50);
+}
+
+.adm .fin .mini-metric strong {
+  font-family: var(--mono);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.adm .fin .mini-metric small {
+  font-size: 11px;
+  color: var(--fg-50);
+}
+
+/* Progress bars */
+.adm .fin .bar-track {
+  width: 100%;
+  height: 6px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.adm .fin .bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--ok);
+  transition: width 220ms ease;
+}
+
+.adm .fin .bar-fill.warn {
+  background: var(--warn);
+}
+
+.adm .fin .bar-fill.bad {
+  background: var(--bad);
+}
+
+/* Sliders in Scenario mode */
+.adm .fin .slider-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.adm .fin .slider-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.adm .fin .slider-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+}
+
+.adm .fin .slider-head label {
+  color: var(--fg-75);
+}
+
+.adm .fin .slider-head .mono {
+  font-weight: 600;
+  color: var(--fg);
+}
+
+.adm .fin input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 4px;
+  border-radius: 999px;
+  background: var(--line-2);
+  outline: none;
+  cursor: pointer;
+}
+
+.adm .fin input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--fg);
+  border: 2px solid var(--bg);
+  cursor: pointer;
+}
+
+.adm .fin .pnl-table td.num,
+.adm .fin .pnl-table th.num {
+  text-align: right;
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.adm .fin .pnl-table tr.row-total td {
+  background: var(--surface-2);
+  font-weight: 600;
+  color: var(--fg);
+}
+
+.adm .fin .pnl-table tr.row-sub td:first-child {
+  padding-left: 28px;
+  color: var(--fg-75);
+}
+
+.adm .fin .inline-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 10px;
+  align-items: end;
+  padding: 14px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+
+.adm .fin .scenario-pills {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.adm .fin .scenario-card {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.adm .fin .scenario-card.active {
+  border-color: var(--fg);
+}
+
+.adm .fin .scenario-kv {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  padding: 3px 0;
+  border-bottom: 1px dashed var(--line);
+}
+
+.adm .fin .scenario-kv:last-child {
+  border-bottom: 0;
+}
+
+.adm .fin .scenario-kv span {
+  color: var(--fg-50);
+}
+
+.adm .fin .tag-demo {
+  font-size: 10px;
+  padding: 1px 6px;
+  border-radius: 3px;
+  background: var(--warn-bg);
+  color: var(--warn);
+  border: 1px solid rgb(252 211 77 / 0.3);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
